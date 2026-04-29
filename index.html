@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luta de Campeões</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <h1>⚔️ LUTA DE CAMPEÕES ⚔️</h1>
+            <div class="round-info">
+                <span>Round: <span id="round">1</span></span>
+                <span id="game-status">Luta em andamento...</span>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+        <div class="stats-container">
+            <div class="player-stats">
+                <h2>Jogador</h2>
+                <div class="health-bar-container">
+                    <div class="health-bar" id="player-health"></div>
+                </div>
+                <p>HP: <span id="player-hp">100</span>/100</p>
+                <p>Pontuação: <span id="player-score">0</span></p>
+            </div>
+
+            <div class="controls-info">
+                <h3>Controles</h3>
+                <ul>
+                    <li><strong>A</strong> - Movimentar esquerda</li>
+                    <li><strong>D</strong> - Movimentar direita</li>
+                    <li><strong>W</strong> - Pular</li>
+                    <li><strong>K</strong> - Soco</li>
+                    <li><strong>L</strong> - Chute</li>
+                    <li><strong>ESPAÇO</strong> - Bloquear</li>
+                    <li><strong>R</strong> - Recomeçar (após terminar)</li>
+                </ul>
+            </div>
+
+            <div class="enemy-stats">
+                <h2>Inimigo</h2>
+                <div class="health-bar-container">
+                    <div class="health-bar" id="enemy-health"></div>
+                </div>
+                <p>HP: <span id="enemy-hp">100</span>/100</p>
+                <p>Nível: <span id="enemy-level">1</span></p>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="game-over-screen hidden">
+            <div class="game-over-content">
+                <h2 id="game-over-title">Você Venceu!</h2>
+                <p id="game-over-message">Parabéns, você é um verdadeiro lutador!</p>
+                <p>Pontuação Final: <span id="final-score">0</span></p>
+                <p>Nivel de Dificuldade: <span id="final-level">1</span></p>
+                <button onclick="location.reload()">Jogar Novamente</button>
+            </div>
+        </div>
+
+        <div class="combo-counter hidden" id="combo-counter">
+            Combo: <span id="combo-count">0</span>!
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

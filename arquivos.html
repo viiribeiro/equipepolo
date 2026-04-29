@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice do Projeto - Luta de Campeões</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #00ff00;
+            padding-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 2em;
+            color: #ffff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #00ffff;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            border-left: 3px solid #00ff00;
+            padding-left: 20px;
+        }
+        
+        h2 {
+            color: #ffff00;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .file-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .file-item {
+            background: #1a1a1a;
+            border: 1px solid #00ff00;
+            padding: 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .file-item:hover {
+            background: #2a2a2a;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .file-name {
+            color: #00ffff;
+            font-weight: bold;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+        
+        .file-desc {
+            color: #aaa;
+            font-size: 0.9em;
+            flex-grow: 1;
+        }
+        
+        .file-spec {
+            color: #666;
+            font-size: 0.8em;
+            margin-top: 8px;
+            border-top: 1px solid #333;
+            padding-top: 8px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            background: #00ff00;
+            color: #000;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        .btn:hover {
+            background: #ffff00;
+            box-shadow: 0 0 10px #ffff00;
+        }
+        
+        .btn-ext {
+            flex: 0 1 auto;
+            background: #00ffff;
+            color: #000;
+        }
+        
+        .btn-ext:hover {
+            background: #00cccc;
+        }
+        
+        .warning {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff4444;
+            color: #ff8888;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        
+        .info {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid #00ffff;
+            color: #88ffff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .stat-box {
+            background: #1a1a1a;
+            border: 1px solid #00ff00;
+            padding: 15px;
+            border-radius: 3px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            color: #ffff00;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .footer {
+            border-top: 2px solid #00ff00;
+            padding-top: 15px;
+            margin-top: 30px;
+            text-align: center;
+            color: #888;
+        }
+        
+        .emoji {
+            margin-right: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        th {
+            background: #1a1a1a;
+            color: #ffff00;
+            border-bottom: 2px solid #00ff00;
+        }
+        
+        tr:hover {
+            background: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚔️ LUTA DE CAMPEÕES - ÍNDICE DE ARQUIVOS</h1>
+            <div class="subtitle">Sistema completo de jogo de luta single player</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value">7</div>
+                <div class="stat-label">Arquivos HTML/CSS</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">1</div>
+                <div class="stat-label">JavaScript Principal</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">2</div>
+                <div class="stat-label">Arquivos C</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">1</div>
+                <div class="stat-label">Código Java</div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: COMEÇAR -->
+        <div class="section">
+            <h2><span class="emoji">🚀</span>COMECE AQUI</h2>
+            <div class="info">
+                <strong>Novo no jogo?</strong> Comece pela página de início para ter uma experiência melhor!
+            </div>
+            <div class="file-list">
+                <div class="file-item">
+                    <div class="file-name">inicio.html</div>
+                    <div class="file-desc">Menu principal com navegação para o jogo, instruções e documentação</div>
+                    <div class="file-spec">📄 HTML5 | 4 KB | Interface Amigável</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="window.open('inicio.html')">🎮 Abrir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: ARQUIVOS DO JOGO -->
+        <div class="section">
+            <h2><span class="emoji">🎮</span>ARQUIVOS DO JOGO</h2>
+            <div class="file-list">
+                <div class="file-item">
+                    <div class="file-name">index.html</div>
+                    <div class="file-desc">Arquivo principal do jogo com canvas e interface</div>
+                    <div class="file-spec">📄 HTML5 | 7 KB | Canvas 800x500</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="window.open('index.html')">▶️ Jogar</button>
+                    </div>
+                </div>
+                
+                <div class="file-item">
+                    <div class="file-name">game.js</div>
+                    <div class="file-desc">Motor completo do jogo, IA, física e controles</div>
+                    <div class="file-spec">📜 JavaScript | 15 KB | 450+ linhas</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="alert('Abra em um editor de texto')">📝 Ver</button>
+                    </div>
+                </div>
+                
+                <div class="file-item">
+                    <div class="file-name">style.css</div>
+                    <div class="file-desc">Estilos, animações e layout responsivo</div>
+                    <div class="file-spec">🎨 CSS3 | 12 KB | 550+ linhas</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="alert('Abra em um editor de texto')">📝 Ver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: DOCUMENTAÇÃO -->
+        <div class="section">
+            <h2><span class="emoji">📚</span>DOCUMENTAÇÃO</h2>
+            <div class="file-list">
+                <div class="file-item">
+                    <div class="file-name">instrucoes.html</div>
+                    <div class="file-desc">Guia completo: controles, estratégias, FAQ</div>
+                    <div class="file-spec">📖 HTML5 | 8 KB | Detalhado</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="window.open('instrucoes.html')">📖 Ler</button>
+                    </div>
+                </div>
+                
+                <div class="file-item">
+                    <div class="file-name">README.md</div>
+                    <div class="file-desc">Resumo do projeto e características principais</div>
+                    <div class="file-spec">📄 Markdown | 2 KB | Quick Start</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="alert('Abra em um editor de texto')">📝 Ver</button>
+                    </div>
+                </div>
+                
+                <div class="file-item">
+                    <div class="file-name">TECHNICAL.md</div>
+                    <div class="file-desc">Documentação técnica, arquitetura e performance</div>
+                    <div class="file-spec">⚙️ Markdown | 20 KB | Para Desenvolvedores</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="alert('Abra em um editor de texto')">📝 Ver</button>
+                    </div>
+                </div>
+                
+                <div class="file-item">
+                    <div class="file-name">INSTALL.txt</div>
+                    <div class="file-desc">Instruções de instalação e troubleshooting</div>
+                    <div class="file-spec">📋 Texto | 15 KB | Setup Guide</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="alert('Abra em um editor de texto')">📝 Ver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: CÓDIGO C -->
+        <div class="section">
+            <h2><span class="emoji">⚙️</span>CÓDIGO C (Física e Performance)</h2>
+            <div class="info">
+                <strong>Requer compilação:</strong> Use GCC ou Clang para compilar estes arquivos
+            </div>
+            <div class="file-list">
+                <div class="file-item">
+                    <div class="file-name">physics_engine.c</div>
+                    <div class="file-desc">Motor de física básico com cálculos e simulações</div>
+                    <div class="file-spec">💻 C | 8 KB | 200+ linhas | Testável</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="alert('Compilar: gcc physics_engine.c -o physics_engine -lm')">📝 Ver</button>
+                    </div>
+                </div>
+                
+                <div class="file-item">
+                    <div class="file-name">physics_engine_advanced.c</div>
+                    <div class="file-desc">Motor avançado com interpolações e exemplos WebAssembly</div>
+                    <div class="file-spec">💻 C | 15 KB | 400+ linhas | Produção</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="alert('Compilar: gcc physics_engine_advanced.c -o physics_adv -lm')">📝 Ver</button>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="color: #ffff00; margin-top: 20px; margin-bottom: 10px;">Comandos de Compilação</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sistema</th>
+                        <th>Comando</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Windows (MinGW)</td>
+                        <td><code>gcc physics_engine.c -o physics_engine -lm</code></td>
+                    </tr>
+                    <tr>
+                        <td>Mac</td>
+                        <td><code>gcc physics_engine.c -o physics_engine -lm</code></td>
+                    </tr>
+                    <tr>
+                        <td>Linux</td>
+                        <td><code>gcc physics_engine.c -o physics_engine -lm</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SEÇÃO: CÓDIGO JAVA -->
+        <div class="section">
+            <h2><span class="emoji">♨️</span>CÓDIGO JAVA (Alternativa)</h2>
+            <div class="info">
+                <strong>Versão Desktop:</strong> Implementação usando Swing e Graphics2D
+            </div>
+            <div class="file-list">
+                <div class="file-item">
+                    <div class="file-name">FightingGame.java</div>
+                    <div class="file-desc">Versão completa em Java com Swing para renderização desktop</div>
+                    <div class="file-spec">♨️ Java | 12 KB | 300+ linhas | Swing GUI</div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="alert('Compilar: javac FightingGame.java\\nExecutar: java FightingGame')">📝 Ver</button>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="color: #ffff00; margin-top: 20px; margin-bottom: 10px;">Comandos Java</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ação</th>
+                        <th>Comando</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Compilar</td>
+                        <td><code>javac FightingGame.java</code></td>
+                    </tr>
+                    <tr>
+                        <td>Executar</td>
+                        <td><code>java FightingGame</code></td>
+                    </tr>
+                    <tr>
+                        <td>Verificar Java</td>
+                        <td><code>java -version</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SEÇÃO: RESUMO DE TECNOLOGIAS -->
+        <div class="section">
+            <h2><span class="emoji">🔧</span>TECNOLOGIAS UTILIZADAS</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Linguagem</th>
+                        <th>Uso</th>
+                        <th>Arquivos</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>HTML5</strong></td>
+                        <td>Frontend - Canvas e Structure</td>
+                        <td>4 arquivos</td>
+                        <td color='#00ff00'>✓ Pronto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSS3</strong></td>
+                        <td>Estilos e Animações</td>
+                        <td>1 arquivo</td>
+                        <td color='#00ff00'>✓ Pronto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>JavaScript</strong></td>
+                        <td>Lógica do Jogo, IA, Física</td>
+                        <td>1 arquivo (450+ linhas)</td>
+                        <td color='#00ff00'>✓ Pronto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C</strong></td>
+                        <td>Motor de Física (Opcional)</td>
+                        <td>2 arquivos</td>
+                        <td color='#00ff00'>✓ Compilável</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Java</strong></td>
+                        <td>Versão Desktop (Alternativa)</td>
+                        <td>1 arquivo (300+ linhas)</td>
+                        <td color='#00ff00'>✓ Funcional</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SEÇÃO: REQUISITOS -->
+        <div class="section">
+            <h2><span class="emoji">✅</span>REQUISITOS MÍNIMOS</h2>
+            <div class="info">
+                <strong>Para Jogar (JavaScript):</strong> Navegador moderno (Chrome, Firefox, Safari, Edge)
+            </div>
+            <div class="warning">
+                <strong>Para Compilar C:</strong> GCC, Clang ou MSVC instalado
+            </div>
+            <div class="info">
+                <strong>Para Executar Java:</strong> JDK 8+ instalado
+            </div>
+        </div>
+
+        <!-- SEÇÃO: LINKS RÁPIDOS -->
+        <div class="section">
+            <h2><span class="emoji">🔗</span>AÇÕES RÁPIDAS</h2>
+            <div class="btn-group">
+                <button class="btn" onclick="window.open('inicio.html')" style="background: #00ff00;">🎮 Jogar Agora</button>
+                <button class="btn" onclick="window.open('instrucoes.html')" style="background: #ffff00; color: #000;">📖 Instruções</button>
+                <button class="btn" onclick="window.open('index.html')" style="background: #00ffff; color: #000;">🎯 Jogo Direto</button>
+                <button class="btn btn-ext" onclick="alert('Abra em editor de texto para consultar')">📋 INSTALL.txt</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>⚔️ LUTA DE CAMPEÕES v1.0 ⚔️</div>
+            <div>Desenvolvido com ❤️ usando HTML5, CSS3, JavaScript, C e Java</div>
+            <div>Data: 29 de abril de 2026</div>
+            <div style="margin-top: 15px; color: #00ff00;">
+                Divirta-se lutando! 🥊
+            </div>
+        </div>
+    </div>
+</body>
+</html>

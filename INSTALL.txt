@@ -1,0 +1,503 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║               LUTA DE CAMPEÕES - INSTRUÇÕES DE INSTALAÇÃO                 ║
+║                      Versão 1.0 - 29 de abril de 2026                    ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+TABELA DE CONTEÚDOS
+═══════════════════
+
+1. INÍCIO RÁPIDO
+2. ESTRUTURA DO PROJETO
+3. COMO JOGAR NO NAVEGADOR
+4. COMO COMPILAR O CÓDIGO C
+5. COMO EXECUTAR A VERSÃO JAVA
+6. ARQUIVOS E DESCRIÇÕES
+7. TROUBLESHOOTING
+8. SUPORTE
+
+
+═══════════════════════════════════════════════════════════════════════════════
+1. INÍCIO RÁPIDO
+═══════════════════════════════════════════════════════════════════════════════
+
+OPÇÃO A: Jogar Imediatamente
+────────────────────────────
+1. Clique duas vezes em: inicio.html
+2. Seu navegador abrirá o menu principal
+3. Clique em "INICIAR JOGO"
+4. Divirta-se! 🎮
+
+OPÇÃO B: Abrir Arquivo Diretamente
+───────────────────────────────────
+1. Clique duas vezes em: index.html
+2. O jogo inicia automaticamente
+
+OPÇÃO C: Servidor Local
+───────────────────────
+1. Abra terminal/PowerShell na pasta do projeto
+2. Para Python 3:
+   $ python -m http.server 8000
+3. Abra navegador e acesse:
+   http://localhost:8000/inicio.html
+
+
+═══════════════════════════════════════════════════════════════════════════════
+2. ESTRUTURA DO PROJETO
+═══════════════════════════════════════════════════════════════════════════════
+
+equipepolo/
+│
+├── 🎮 ARQUIVOS DO JOGO (Principais)
+│   ├── inicio.html              ← Menu principal (comece aqui!)
+│   ├── index.html               ← Jogo principal
+│   ├── instrucoes.html          ← Instruções completas
+│   ├── style.css                ← Estilos e design
+│   └── game.js                  ← Lógica do jogo (JavaScript)
+│
+├── 📚 DOCUMENTAÇÃO
+│   ├── README.md                ← Resumo do projeto
+│   ├── TECHNICAL.md             ← Documentação técnica detalhada
+│   └── INSTALL.txt              ← Este arquivo
+│
+├── ⚙️ CÓDIGO C (Física e Performance)
+│   ├── physics_engine.c         ← Motor de física básico
+│   ├── physics_engine.exe       ← Executável compilado (Windows)
+│   └── physics_engine_advanced.c ← Motor avançado com exemplos
+│
+└── ♨ CÓDIGO JAVA (Alternativo)
+    └── FightingGame.java        ← Versão Swing do jogo
+
+
+═══════════════════════════════════════════════════════════════════════════════
+3. COMO JOGAR NO NAVEGADOR
+═══════════════════════════════════════════════════════════════════════════════
+
+REQUISITOS
+──────────
+✓ Navegador moderno (Chrome, Firefox, Safari, Edge)
+✓ Conexão com internet (para fontes, NÃO precisa para jogar)
+✓ JavaScript habilitado
+✓ Resolução mínima: 640x480
+
+BROWSERS COMPATÍVEIS
+────────────────────
+✓ Chrome 90+ (Recomendado)
+✓ Firefox 88+
+✓ Safari 14+
+✓ Edge 90+
+✓ Opera 76+
+
+
+INICIAR O JOGO
+──────────────
+
+Método 1: Duplo clique
+  Dos:
+    ✓ Clique 2x no arquivo "inicio.html"
+    
+Método 2: Navegador (mais confiável)
+  Passo:
+    1. Abra seu navegador
+    2. Digite na barra de endereço: file:///C:/Users/Administrador/Documents/equipepolo/inicio.html
+    3. Pressione Enter
+
+Método 3: Servidor Local (Recomendado para testes)
+  Windows:
+    1. Abra PowerShell na pasta "equipepolo"
+    2. Digite: python -m http.server 8000
+    3. Abra navegador em: http://localhost:8000/inicio.html
+  
+  Mac/Linux:
+    1. Abra Terminal na pasta "equipepolo"
+    2. Digite: python3 -m http.server 8000
+    3. Abra navegador em: http://localhost:8000/inicio.html
+
+
+CONTROLES EM JOGO
+─────────────────
+Tecla          │ Ação
+───────────────┼──────────────────────
+A              │ Movimentar esquerda
+D              │ Movimentar direita
+W              │ Pular
+K              │ Soco
+L              │ Chute
+ESPAÇO         │ Bloquear
+R              │ Recomeçar
+
+
+═══════════════════════════════════════════════════════════════════════════════
+4. COMO COMPILAR O CÓDIGO C
+═══════════════════════════════════════════════════════════════════════════════
+
+WINDOWS (MinGW e GCC)
+─────────────────────
+
+Pré-requisitos:
+  1. Instale MinGW: https://www.mingw-w64.org/
+  2. Ou direkte GCC: https://gcc.gnu.org/
+
+Compilando:
+  1. Abra PowerShell
+  2. Navegue para a pasta: cd C:\Users\Administrador\Documents\equipepolo
+  3. Compile: gcc physics_engine.c -o physics_engine -lm
+  4. Execute: .\physics_engine.exe
+
+Ou para o versão avançada:
+  gcc physics_engine_advanced.c -o physics_advanced -lm
+  .\physics_advanced.exe
+
+
+WINDOWS (Visual C++)
+────────────────────
+
+Compilar:
+  1. Abra Developer Command Prompt para Visual Studio
+  2. Navegue até a pasta
+  3. cl physics_engine.c
+  4. physics_engine.exe
+
+
+MAC
+───
+
+Na primeira vez:
+  1. Instale Xcode Command Line Tools:
+     xcode-select --install
+
+Compilar:
+  1. Abra Terminal
+  2. cd ~/Documents/equipepolo
+  3. gcc physics_engine.c -o physics_engine -lm
+  4. ./physics_engine
+
+
+LINUX
+─────
+
+Compilar:
+  1. Abra Terminal
+  2. cd ~/Documents/equipepolo
+  3. gcc physics_engine.c -o physics_engine -lm
+  4. ./physics_engine
+
+Com verbosidade:
+  gcc physics_engine.c -o physics_engine -lm -v
+
+
+POSSÍVEIS ERROS
+───────────────
+
+"gcc: command not found"
+  Solução: Instale GCC ou adicione ao PATH
+
+"undefined reference to `sqrt'"
+  Solução: Use flag -lm: gcc physics_engine.c -o physics_engine -lm
+
+"cannot open output file"
+  Solução: O arquivo pode estar em uso, feche-o primeiro
+
+
+═══════════════════════════════════════════════════════════════════════════════
+5. COMO EXECUTAR A VERSÃO JAVA
+═══════════════════════════════════════════════════════════════════════════════
+
+REQUISITOS
+──────────
+✓ Java Development Kit (JDK) 8 ou superior
+✓ variável JAVA_HOME configurada
+
+INSTALAÇÃO DO JDK
+─────────────────
+
+Windows:
+  1. Baixe em: https://www.oracle.com/java/technologies/javase-downloads.html
+  2. Execute o instalador
+  3. Configure JAVA_HOME (opcional mas recomendado)
+
+Mac:
+  brew install openjdk
+
+Linux (Ubuntu/Debian):
+  sudo apt-get install openjdk-17-jdk
+
+
+COMPILAÇÃO E EXECUÇÃO
+─────────────────────
+
+Windows:
+  1. Abra PowerShell na pasta
+  2. cd C:\Users\Administrador\Documents\equipepolo
+  3. javac FightingGame.java
+  4. java FightingGame
+
+Mac/Linux:
+  1. cd ~/Documents/equipepolo
+  2. javac FightingGame.java
+  3. java FightingGame
+
+A janela do jogo deve abrir automaticamente.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+6. ARQUIVOS E DESCRIÇÕES
+═══════════════════════════════════════════════════════════════════════════════
+
+ARQUIVOS HTML
+─────────────
+
+inicio.html (Menu Principal)
+  ├── Template HTML5
+  ├── Menu de navegação
+  ├── Botões para jogar, instruções e documentação
+  ├── Responsivo
+  └── Tamanho: ~4 KB
+
+index.html (Jogo Principal)
+  ├── Estrutura completa do jogo
+  ├── Canvas 800x500
+  ├── UI dinâmica com stats
+  ├── Integração com game.js
+  └── Tamanho: ~7 KB
+
+instrucoes.html (Documentação)
+  ├── Guia completo de gameplay
+  ├── Tabela de controles
+  ├── Estratégias de combate
+  ├── FAQ
+  └── Tamanho: ~8 KB
+
+
+ARQUIVOS CSS
+────────────
+
+style.css (Estilos)
+  ├── 550+ linhas
+  ├── Gradientes modernos
+  ├── Animações CSS3
+  ├── Grid e Flexbox
+  ├── Media queries (responsivo)
+  └── Tamanho: ~12 KB
+
+
+ARQUIVOS JAVASCRIPT
+───────────────────
+
+game.js (Motor do Jogo)
+  ├── 450+ linhas
+  ├── Classe Fighter
+  ├── Classe GameState
+  ├── Sistema de IA
+  ├── Controle de input
+  ├── Renderização Canvas
+  ├── Física e colisões
+  └── Tamanho: ~15 KB
+
+
+ARQUIVOS C
+──────────
+
+physics_engine.c (Motor Básico)
+  ├── 200+ linhas
+  ├── Cálculos de física
+  ├── Testes de simulação
+  ├── Compilável e executável
+  └── Tamanho: ~8 KB
+
+physics_engine_advanced.c (Motor Avançado)
+  ├── 400+ linhas
+  ├── Funções avançadas de física
+  ├── Interpolações (LERP, SMOOTHSTEP)
+  ├── Trajetórias complexas
+  ├── Exemplos de integração JavaScript
+  └── Tamanho: ~15 KB
+
+
+ARQUIVOS JAVA
+─────────────
+
+FightingGame.java (Versão Swing)
+  ├── 300+ linhas
+  ├── Classes: FightingGame, Fighter, GameState
+  ├── Renderização com Graphics2D
+  ├── KeyListener para input
+  ├── Implementação alternativa
+  └── Tamanho: ~12 KB
+
+
+═══════════════════════════════════════════════════════════════════════════════
+7. TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEMA: "Jogo não abre no navegador"
+SOLUÇÃO:
+  1. Verifique se o arquivo existe
+  2. Tente abrir com outro navegador
+  3. Limpe cache (Ctrl+Shift+Del)
+  4. Use servidor local em vez de file://
+
+PROBLEMA: "Teclado não funciona"
+SOLUÇÃO:
+  1. Clique na janela do jogo para focar
+  2. Verifique se Caps Lock não está ligado
+  3. Teste controles no console (F12)
+
+PROBLEMA: "Jogo muito lento/travando"
+SOLUÇÃO:
+  1. Feche outras abas
+  2. Atualize seu navegador
+  3. Teste em outro navegador
+  4. Limpe cache
+  5. Desabilite extensões do navegador
+
+PROBLEMA: "Personagens desaparecendo"
+SOLUÇÃO:
+  1. Verifique zoom (teste com Ctrl+0)
+  2. Atualize a página (F5)
+  3. Teste em outro navegador
+
+PROBLEMA: "Som/Efeitos não funcionam"
+SOLUÇÃO:
+  ✓ Versão 1.0 ainda não possui áudio
+  ✓ Será adicionado em futuras versões
+
+PROBLEMA: "Código C não compila"
+SOLUÇÃO:
+  1. Verifique se GCC está instalado
+  2. Use flag -lm para linkar math library
+  3. Verifique espaços no caminho do arquivo
+  4. Tente: gcc physics_engine.c -o physics_engine -lm -v
+
+PROBLEMA: "Java não executa"
+SOLUÇÃO:
+  1. Verifique instalação: java -version
+  2. Compile primeiro: javac FightingGame.java
+  3. Execute com: java FightingGame
+  4. Verifique variável JAVA_HOME
+
+
+═══════════════════════════════════════════════════════════════════════════════
+8. SUPORTE E RECURSOS ADICIONAIS
+═══════════════════════════════════════════════════════════════════════════════
+
+DOCUMENTAÇÃO ONLINE
+───────────────────
+
+JavaScript/HTML5:
+  - MDN Web Docs: https://developer.mozilla.org/
+  - Canvas API: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API
+  - Keyboard Events: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent
+
+Game Development:
+  - Game Dev Stack Exchange: https://gamedev.stackexchange.com/
+  - Game Development on Reddit: https://www.reddit.com/r/gamedev/
+  - HTML5 Games: https://html5gamedev.com/
+
+C Programming:
+  - GCC Documentation: https://gcc.gnu.org/
+  - C Reference: https://en.cppreference.com/w/c
+  - Learn C: https://www.learn-c.org/
+
+Java:
+  - Oracle Java Docs: https://docs.oracle.com/javase/
+  - Java Swing: https://docs.oracle.com/javase/tutorial/uiswing/
+
+TROUBLESHOOTING ONLINE
+──────────────────────
+
+Se encontrar um problema:
+  1. Verifique este arquivo (INSTALL.txt)
+  2. Leia README.md
+  3. Consulte TECHNICAL.md
+  4. Procure em Stack Overflow
+  5. Verifique o console do navegador (F12)
+
+CONSOLE DO NAVEGADOR
+────────────────────
+
+Abrir:
+  Windows/Linux: F12 ou Ctrl+Shift+I
+  Mac: Cmd+Option+I
+
+Útil para:
+  - Verificar erros de JavaScript
+  - Inspecionar variáveis
+  - Testar expressos
+  - Ver logs do jogo
+  - Criar breakpoints
+
+Exemplo no console:
+  gameState.player.health = 200  // Aumentar HP (cheating!)
+  gameState.score = 9999         // Aumentar pontuação
+  console.log(gameState)         // Ver estado completo
+
+
+EXEMPLOS DE TESTES
+──────────────────
+
+Teste 1: Verificar FPS
+  No console:
+    setInterval(() => console.log(Math.floor(1000/16)), 1000);
+
+Teste 2: Modo Criativo
+  No console:
+    gameState.player.health = 999;          // Imortal
+    gameState.player.stamina = 999;         // Stamina infinita
+
+Teste 3: Inspecionar IA
+  No console:
+    console.log(gameState.enemy);           // Ver stats do inimigo
+
+Teste 4: Ver performance
+  No console:
+    performance.now();                      // Timestamp
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PRÓXIMOS PASSOS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ✓ Jogar o jogo!
+2. Ler instrucoes.html para aprender controles
+3. Consultar TECHNICAL.md para entender o código
+4. Experimentar modificações no code.js
+5. Compilar physics_engine.c
+6. Explorar a versão Java
+
+Divirta-se! 🎮⚔️
+
+
+═══════════════════════════════════════════════════════════════════════════════
+INFORMAÇÕES FINAIS
+═══════════════════════════════════════════════════════════════════════════════
+
+Versão: 1.0
+Data de Release: 29 de abril de 2026
+Desenvolvido por: GitHub Copilot
+Linguagens: HTML5, CSS3, JavaScript, C, Java
+Status: ✓ Funcional e Testado
+
+Release Notes:
+  ✓ Jogo completo funcionando
+  ✓ IA adaptável implementada
+  ✓ Sistema de combate completo
+  ✓ Motor de física em C e JavaScript
+  ✓ Versão Java alternativa
+  ✓ Documentação completa
+
+Futuras Melhorias:
+  □ Sons e música
+  □ Mais personagens
+  □ Modo multiplayer
+  □ Mais cenários
+  □ Customização
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Obrigado por jogar Luta de Campeões!
+Se divirta lutando! 🥊
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Jogo - Luta de Campeões</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .menu-container {
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(102, 126, 234, 0.7);
+            border: 3px solid #667eea;
+        }
+        
+        .logo {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #00ff00;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #667eea;
+        }
+        
+        .subtitle {
+            color: #ffff00;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+        
+        .description {
+            color: #ccc;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            background: rgba(102, 126, 234, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #00ff00;
+        }
+        
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .btn-play {
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+            color: #000;
+        }
+        
+        .btn-play:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00ff00;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #ffff00 0%, #ffcc00 100%);
+            color: #000;
+        }
+        
+        .btn-info:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffff00;
+        }
+        
+        .btn-tech {
+            background: transparent;
+            color: #00ffff;
+            border-color: #00ffff;
+        }
+        
+        .btn-tech:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 20px #00ffff;
+        }
+        
+        .features {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .features h3 {
+            color: #00ff00;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .features ul {
+            list-style: none;
+            color: #ccc;
+        }
+        
+        .features li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: "⚔️";
+            position: absolute;
+            left: 0;
+        }
+        
+        .footer {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 30px;
+            border-top: 1px solid #667eea;
+            padding-top: 20px;
+        }
+        
+        .version {
+            color: #00ffff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .menu-container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <div class="logo">⚔️</div>
+        
+        <h1>LUTA DE CAMPEÕES</h1>
+        <div class="subtitle">Jogo de Luta Single Player</div>
+        
+        <div class="description">
+            Um emocionante jogo de combate 2D com IA adaptável.
+            Desafie seus reflexos em rounds progressivos com dificuldade crescente!
+        </div>
+        
+        <div class="features">
+            <h3>✨ Características</h3>
+            <ul>
+                <li>Sistema de combate dinâmico com socos e chutes</li>
+                <li>IA inteligente que aprende seus padrões</li>
+                <li>Progresso infinito com dificuldade crescente</li>
+                <li>Sistema de combo com bônus de pontuação</li>
+                <li>Gráficos 2D com animações suaves</li>
+                <li>Compatível com desktop, tablet e smartphone</li>
+            </ul>
+        </div>
+        
+        <div class="menu-buttons">
+            <a href="index.html" class="btn btn-play">▶️ INICIAR JOGO</a>
+            <a href="instrucoes.html" class="btn btn-info">📖 INSTRUÇÕES</a>
+            <a href="TECHNICAL.md" class="btn btn-tech">💻 DOCUMENTAÇÃO TÉCNICA</a>
+        </div>
+        
+        <div class="footer">
+            <div class="version">Versão 1.0 - 2026</div>
+            <div>Desenvolvido com ❤️ usando HTML5, CSS3, JavaScript e C</div>
+            <div style="margin-top: 10px; font-size: 0.85em;">
+                Browsers: Chrome, Firefox, Safari, Edge, Opera | Mobile-friendly ✓
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instruções - Luta de Campeões</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            color: #fff;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #00ff00;
+            text-shadow: 0 0 10px #667eea;
+        }
+        
+        h2 {
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #ffff00;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #00ffff;
+        }
+        
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .code-block {
+            background: #1a1a1a;
+            border: 1px solid #667eea;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 2px solid #00ff00;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(102, 126, 234, 0.2);
+        }
+        
+        table th, table td {
+            border: 2px solid #667eea;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        table th {
+            background: rgba(102, 126, 234, 0.4);
+            color: #00ff00;
+            font-weight: bold;
+        }
+        
+        table tr:hover {
+            background: rgba(102, 126, 234, 0.3);
+        }
+        
+        .feature {
+            background: rgba(102, 126, 234, 0.2);
+            border-left: 4px solid #00ff00;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        
+        .tip {
+            background: rgba(255, 255, 0, 0.1);
+            border-left: 4px solid #ffff00;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ LUTA DE CAMPEÕES ⚔️</h1>
+        <p style="text-align: center; font-size: 1.2em; color: #667eea; margin-bottom: 30px;">
+            Instruções Completas do Jogo
+        </p>
+
+        <h2>🎮 Começando</h2>
+        <p>Para iniciar o jogo, clique no botão abaixo:</p>
+        <div class="btn-container">
+            <a href="index.html" class="btn">▶️ Jogar Agora</a>
+        </div>
+
+        <h2>📖 Como Jogar</h2>
+        <h3>Objetivo</h3>
+        <p>Derrote seus inimigos reduzindo sua barra de vida a zero. Após cada vitória, você enfrentará um inimigo mais forte. Vença o máximo de rounds que conseguir!</p>
+
+        <h3>Controles</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>A</strong></td>
+                    <td>Mover para Esquerda</td>
+                    <td>Move seu personagem para o lado esquerdo da tela</td>
+                </tr>
+                <tr>
+                    <td><strong>D</strong></td>
+                    <td>Mover para Direita</td>
+                    <td>Move seu personagem para o lado direito da tela</td>
+                </tr>
+                <tr>
+                    <td><strong>W</strong></td>
+                    <td>Pular</td>
+                    <td>Salta para desviar de ataques ou ganhar altura</td>
+                </tr>
+                <tr>
+                    <td><strong>K</strong></td>
+                    <td>Soco</td>
+                    <td>Ataca com um soco de curto alcance</td>
+                </tr>
+                <tr>
+                    <td><strong>L</strong></td>
+                    <td>Chute</td>
+                    <td>Ataca com um chute de maior alcance e dano</td>
+                </tr>
+                <tr>
+                    <td><strong>ESPAÇO</strong></td>
+                    <td>Bloquear</td>
+                    <td>Reduz o dano recebido em 70%</td>
+                </tr>
+                <tr>
+                    <td><strong>R</strong></td>
+                    <td>Recomeçar</td>
+                    <td>Reinicia o jogo após terminar (vitória ou derrota)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🎯 Estratégias de Combate</h2>
+        
+        <div class="feature">
+            <h3>🛡️ Defesa</h3>
+            <p>Mantenha a tecla <strong>ESPAÇO</strong> pressionada para bloquear ataques. Bloqueando, você reduz o dano em 70%!</p>
+        </div>
+
+        <div class="feature">
+            <h3>⚡ Ataques Rápidos</h3>
+            <p>O soco (K) é rápido mas faz pouco dano. Use-o para combos e pressão constante.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💪 Ataques Fortes</h3>
+            <p>O chute (L) possui maior alcance e faz 1.5x mais dano que o soco. Use quando tiver espaço.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🎢 Sistema de Combo</h3>
+            <p>Realize ataques em sequência para criar combos! Quanto maior o combo, mais pontos você ganha. Vá além de 3 hits para multiplicadores de até 3x!</p>
+        </div>
+
+        <div class="tip">
+            <strong>💡 Dica:</strong> Combine defesa e ataque! Use bloqueio para se proteger, depois contra-ataque quando o inimigo ficar vulnerável.
+        </div>
+
+        <h2>📊 Sistema de Pontuação</h2>
+        <ul>
+            <li><strong>Soco:</strong> 5 pontos base</li>
+            <li><strong>Chute:</strong> 7 pontos base</li>
+            <li><strong>Combo x2:</strong> 20 pontos</li>
+            <li><strong>Combo x3:</strong> 30 pontos</li>
+            <li><strong>Combo x4+:</strong> 50 pontos</li>
+            <li><strong>Vitória de Round:</strong> 100 × Nível de Dificuldade</li>
+        </ul>
+
+        <h2>🤖 Sobre o Inimigo</h2>
+        <ul>
+            <li>IA adaptável que ajusta dificuldade progressivamente</li>
+            <li>Aprende seus padrões de ataque</li>
+            <li>Usa defesa e esquiva</li>
+            <li>A cada round vencido, o inimigo fica mais agressivo e forte</li>
+            <li>Vida inicial aumenta 20% a cada nível</li>
+            <li>Dano aumenta 15% a cada nível</li>
+        </ul>
+
+        <h2>⏱️ Gerenciamento de Stamina</h2>
+        <p>Você possui uma barra de stamina que se regenera naturalmente. Cada ataque consome stamina, então não ataque infinitamente!</p>
+
+        <h2>🏆 Progressão e Dificuldade</h2>
+        <p>O jogo não tem limite de rounds! Você pode continuar lutando indefinidamente:</p>
+        <ul>
+            <li><strong>Round 1-5:</strong> Dificuldade baixa</li>
+            <li><strong>Round 6-10:</strong> Dificuldade média</li>
+            <li><strong>Round 11+:</strong> Dificuldade muito alta</li>
+            <li>Seu recorde pessoal fica visível na tela final</li>
+        </ul>
+
+        <h2>🛠️ Tecnologias Utilizadas</h2>
+        <p>Este jogo foi desenvolvido com:</p>
+        <ul>
+            <li><strong>HTML5:</strong> Estrutura e Canvas para renderização</li>
+            <li><strong>CSS3:</strong> Estilos, animações e layout responsivo</li>
+            <li><strong>JavaScript (ES6+):</strong> Lógica completa do jogo e IA</li>
+            <li><strong>C:</strong> Motor de física e cálculos avançados (opcional)</li>
+        </ul>
+
+        <h2>📱 Compatibilidade</h2>
+        <ul>
+            <li>✅ Desktop (Chrome, Firefox, Safari, Edge)</li>
+            <li>✅ Tablet (com tela sensível ao toque)</li>
+            <li>⚠️ Mobile (interface otimizada mas controles limitados)</li>
+        </ul>
+
+        <h2>❓ Perguntas Frequentes</h2>
+        
+        <h3>Como reset o jogo?</h3>
+        <p>Após ganhar ou perder, pressione <strong>R</strong> para redefinir o jogo.</p>
+
+        <h3>Como posso melhorar minha pontuação?</h3>
+        <p>Crie combinações de ataques! Quanto maior o combo, maior o multiplicador de pontos. Tente fazer combos de 5+ ataques!</p>
+
+        <h3>O jogo fica mais fácil depois de alguns rounds?</h3>
+        <p>Não! O jogo aumenta progressivamente em dificuldade. Seu inimigo fica mais forte e mais inteligente a cada vitória.</p>
+
+        <h3>Posso customizar os controles?</h3>
+        <p>No momento, os controles são pré-configurados. Futuras versões poderão oferecer customização.</p>
+
+        <div class="btn-container">
+            <a href="index.html" class="btn">▶️ Começar Agora</a>
+        </div>
+
+        <hr style="border: 1px solid #667eea; margin: 40px 0;">
+        <p style="text-align: center; color: #999; margin-top: 20px;">
+            Desenvolvido com ❤️ para amantes de games de luta!<br>
+            Última atualização: 2026 | Versão 1.0
+        </p>
+    </div>
+</body>
+</html>
